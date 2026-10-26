@@ -145,7 +145,8 @@ import Layout from '../layouts/Layout.astro';
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 1rem;
+      flex-wrap: wrap;
+      gap: 0.5rem 1rem;
       margin-bottom: 0.6rem;
     }
 
@@ -526,7 +527,10 @@ import Layout from '../layouts/Layout.astro';
 
       <div class="project-card">
         <div class="project-header">
-          <a href="https://vazel.com" target="_blank" rel="noopener noreferrer" class="project-name"><img src="/icons/vazel-logo.png" class="project-icon" alt="" />VAZEL</a>
+          <div style="display:flex;gap:0.9rem;align-items:center;flex-wrap:wrap;">
+            <a href="https://vazel.com" target="_blank" rel="noopener noreferrer" class="project-name"><img src="/icons/vazel-logo.png" class="project-icon" alt="" />VAZEL</a>
+            <a href="https://total-seals.com" target="_blank" rel="noopener noreferrer" class="project-name"><img src="/icons/total-seals.png" class="project-icon" alt="" />Total Seals</a>
+          </div>
           <div style="display:flex;gap:0.6rem;align-items:center;flex-wrap:wrap;">
             <span class="project-date">
               <span data-lang="en">Apr 2025 – Present</span>
