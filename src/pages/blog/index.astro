@@ -2,11 +2,15 @@
 import { getCollection } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 
-const posts = (await getCollection('blog', ({ data }) => !data.draft))
+const all = await getCollection('blog', ({ data }) => !data.draft);
+// Spanish translations live in blog/es/ and share the English post's file name.
+const posts = all
+  .filter((p) => !p.slug.startsWith('es/'))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const translation = (slug: string) => all.find((p) => p.slug === `es/${slug}`);
 
-function formatDate(date: Date) {
-  return date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+function formatDate(date: Date, locale = 'en-US') {
+  return date.toLocaleDateString(locale, { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 }
 
 function readingTime(body: string) {
@@ -230,23 +234,37 @@ function readingTime(body: string) {
     ) : (
       posts.map((post) => {
         const mins = readingTime(post.body);
+        const es = translation(post.slug);
+        const esMins = es ? readingTime(es.body) : mins;
         return (
           <a class="post-card" href={`/blog/${post.slug}`}>
             <div class="post-card-top">
               <div class="post-card-tags">
-                {post.data.tags && post.data.tags.map((tag) => (
-                  <span class="tag">{tag}</span>
-                ))}
+                {post.data.tags && post.data.tags.map((tag, i) => {
+                  const esTag = es?.data.tags?.[i];
+                  return esTag && esTag !== tag ? (
+                    <span class="tag"><span data-lang="en">{tag}</span><span data-lang="es">{esTag}</span></span>
+                  ) : (
+                    <span class="tag">{tag}</span>
+                  );
+                })}
               </div>
               <div class="post-card-readtime">
                 <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                   <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
                 </svg>
-                {mins} min read
+                <span data-lang="en">{mins} min read</span>
+                <span data-lang="es">{esMins} min de lectura</span>
               </div>
             </div>
-            <div class="post-card-title">{post.data.title}</div>
-            <div class="post-card-desc">{post.data.description}</div>
+            <div class="post-card-title">
+              <span data-lang="en">{post.data.title}</span>
+              <span data-lang="es">{es?.data.title ?? post.data.title}</span>
+            </div>
+            <div class="post-card-desc">
+              <span data-lang="en">{post.data.description}</span>
+              <span data-lang="es">{es?.data.description ?? post.data.description}</span>
+            </div>
             <div class="post-card-footer">
               <div class="post-card-author">
                 <div class="post-card-avatar">
@@ -255,7 +273,10 @@ function readingTime(body: string) {
                 <span class="post-card-author-name">Oscar Villarreal</span>
               </div>
               <div class="post-card-footer-right">
-                <span class="post-card-date">{formatDate(post.data.pubDate)}</span>
+                <span class="post-card-date">
+                  <span data-lang="en">{formatDate(post.data.pubDate)}</span>
+                  <span data-lang="es">{formatDate(post.data.pubDate, 'es-MX')}</span>
+                </span>
                 <span class="post-card-arrow">→</span>
               </div>
             </div>
