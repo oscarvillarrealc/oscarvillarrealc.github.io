@@ -30,6 +30,74 @@ We worked in layers: models and migrations, then the mobile API, then web pages,
 - **Parity checks were the real work.** We diffed responses against PHP: all 3,940 product size labels matched, and an end-to-end scenario run started at 41 of 62 steps matching before we chased down the rest.
 - **No Filament means building an admin by hand.** That's the biggest cost by far. Laravel's ecosystem is the moat, not the language.
 
+### What the code looks like
+
+Here's the contact form's validation, the same rules on both sides. In PHP it's an array of strings:
+
+```php
+$rules = [
+    'empresa'       => 'nullable|string|max:150',
+    'telefono'      => 'nullable|string|max:30',
+    'tipo_consulta' => 'required|in:cotizacion,asesoria,distribucion,soporte,otro',
+    'mensaje'       => 'required|string|max:2000',
+];
+
+if (!Auth::check()) {
+    $rules['nombre'] = 'required|string|max:100';
+    $rules['email']  = 'required|email|max:255';
+}
+
+$request->validate($rules);
+```
+
+In Laravel for Go, the form is a typed struct and each rule points at a real field:
+
+```go
+type Message struct {
+    Nombre       string  `json:"nombre"`
+    Email        string  `json:"email"`
+    Empresa      *string `json:"empresa"`
+    Telefono     *string `json:"telefono"`
+    TipoConsulta string  `json:"tipo_consulta"`
+    Mensaje      string  `json:"mensaje"`
+}
+
+func (f *Message) Rules(r *web.Request) (validation.Rules, error) {
+    m := lang.Validation(r)
+    fields := []validation.FieldRules{
+        rule.Field(&f.Empresa, m.String(), m.MaxText(150)),
+        rule.Field(&f.Telefono, m.String(), m.MaxText(30)),
+        rule.Field(&f.TipoConsulta, m.Required(), m.In(contacts.Kinds...)),
+        rule.Field(&f.Mensaje, m.Required(), m.String(), m.MaxText(2000)),
+    }
+    if models.CurrentUser(r) == nil {
+        fields = append(fields,
+            rule.Field(&f.Nombre, m.Required(), m.String(), m.MaxText(100)),
+            rule.Field(&f.Email, m.Required(), m.Email(), m.MaxText(255)),
+        )
+    }
+    return validation.For(f, fields...), nil
+}
+```
+
+And the handler reads almost the same as the controller, just with errors returned instead of thrown:
+
+```go
+func Submit(r *web.Request) *web.Response {
+    form, err := r.Bind[Message]()
+    if err != nil {
+        return web.Fail(err)
+    }
+    if err := r.ValidateInto(&form); err != nil {
+        return web.Fail(err)
+    }
+    // ... spam checks, send the mail ...
+    return web.Back().With("success", lang.T(r, contacts.Sent))
+}
+```
+
+It's more verbose, but a typo in a field name is now a compile error instead of a rule that silently never runs. That trade (more lines, fewer surprises) is the whole port in miniature.
+
 ## Benchmarks
 
 ### Locally (MacBook Air)
@@ -47,6 +115,27 @@ The Go service vs the existing PHP service, both on Cloud Run, on the same datab
 | Product page | 345 / 1,245 ms | 15 / 3.3 |
 | Blog | 53 / 981 ms | 42 / 3.7 |
 | `/up` health check | 2 / 1,241 ms | 98 / 3.9 |
+
+<figure class="viz-root">
+<style>
+.viz-root { --series-1:#338ced; --series-2:#e76624; margin:2rem 0; }
+[data-theme="light"] .viz-root { --series-1:#257de0; --series-2:#f47230; }
+.viz-root svg { width:100%; height:auto; display:block; font-family:inherit; }
+.viz-root .go { fill:var(--series-1); }
+.viz-root .php { fill:var(--series-2); }
+.viz-root path:hover { opacity:.8; }
+.viz-root .grid { stroke:var(--border); stroke-width:1; }
+.viz-root .axis, .viz-root .val { fill:var(--muted); font-size:11px; }
+.viz-root .cat, .viz-root .leg { fill:var(--fg); font-size:12px; }
+.viz-root figcaption { color:var(--muted); font-size:.8rem; margin-top:.5rem; text-align:center; }
+</style>
+<svg viewBox="0 0 640 294" role="img" aria-label="Server median latency on Cloud Run, Go vs PHP, lower is better. Home 134 vs 1,310 ms; Catalog 1,075 vs 2,949 ms; Product page 345 vs 1,245 ms; Blog 53 vs 981 ms; health check 2 vs 1,241 ms.">
+<rect class="go" x="128" y="10" width="12" height="12" rx="3"/><text class="leg" x="146" y="20">Go</text><rect class="php" x="188" y="10" width="12" height="12" rx="3"/><text class="leg" x="206" y="20">PHP</text>
+<line class="grid" x1="128.0" x2="128.0" y1="38" y2="270"/><text class="axis" x="128.0" y="286" text-anchor="middle">0 ms</text><line class="grid" x1="277.3" x2="277.3" y1="38" y2="270"/><text class="axis" x="277.3" y="286" text-anchor="middle">1,000 ms</text><line class="grid" x1="426.7" x2="426.7" y1="38" y2="270"/><text class="axis" x="426.7" y="286" text-anchor="middle">2,000 ms</text><line class="grid" x1="576.0" x2="576.0" y1="38" y2="270"/><text class="axis" x="576.0" y="286" text-anchor="middle">3,000 ms</text>
+<text class="cat" x="118" y="61" text-anchor="end">Home</text><path class="go" d="M128,44 h16.0 a4,4 0 0 1 4,4 v5 a4,4 0 0 1 -4,4 h-16.0 z"><title>Home: Go 134 ms</title></path><text class="val" x="154.0" y="54">134 ms</text><path class="php" d="M128,59 h191.6 a4,4 0 0 1 4,4 v5 a4,4 0 0 1 -4,4 h-191.6 z"><title>Home: PHP 1,310 ms</title></path><text class="val" x="329.6" y="69">1,310 ms</text><text class="cat" x="118" y="109" text-anchor="end">Catalog</text><path class="go" d="M128,92 h156.5 a4,4 0 0 1 4,4 v5 a4,4 0 0 1 -4,4 h-156.5 z"><title>Catalog: Go 1,075 ms</title></path><text class="val" x="294.5" y="102">1,075 ms</text><path class="php" d="M128,107 h436.4 a4,4 0 0 1 4,4 v5 a4,4 0 0 1 -4,4 h-436.4 z"><title>Catalog: PHP 2,949 ms</title></path><text class="val" x="574.4" y="117">2,949 ms</text><text class="cat" x="118" y="157" text-anchor="end">Product page</text><path class="go" d="M128,140 h47.5 a4,4 0 0 1 4,4 v5 a4,4 0 0 1 -4,4 h-47.5 z"><title>Product page: Go 345 ms</title></path><text class="val" x="185.5" y="150">345 ms</text><path class="php" d="M128,155 h181.9 a4,4 0 0 1 4,4 v5 a4,4 0 0 1 -4,4 h-181.9 z"><title>Product page: PHP 1,245 ms</title></path><text class="val" x="319.9" y="165">1,245 ms</text><text class="cat" x="118" y="205" text-anchor="end">Blog</text><path class="go" d="M128,188 h3.9 a4,4 0 0 1 4,4 v5 a4,4 0 0 1 -4,4 h-3.9 z"><title>Blog: Go 53 ms</title></path><text class="val" x="141.9" y="198">53 ms</text><path class="php" d="M128,203 h142.5 a4,4 0 0 1 4,4 v5 a4,4 0 0 1 -4,4 h-142.5 z"><title>Blog: PHP 981 ms</title></path><text class="val" x="280.5" y="213">981 ms</text><text class="cat" x="118" y="253" text-anchor="end">/up health check</text><path class="go" d="M128,236 h0.0 a2,2 0 0 1 2,2 v9 a2,2 0 0 1 -2,2 h-0.0 z"><title>/up health check: Go 2 ms</title></path><text class="val" x="136.0" y="246">2 ms</text><path class="php" d="M128,251 h181.3 a4,4 0 0 1 4,4 v5 a4,4 0 0 1 -4,4 h-181.3 z"><title>/up health check: PHP 1,241 ms</title></path><text class="val" x="319.3" y="261">1,241 ms</text>
+</svg>
+<figcaption>Server median latency on Cloud Run (lower is better). Same database server, same pages.</figcaption>
+</figure>
 
 Go served the whole test from **one instance**; PHP scaled out to six.
 
