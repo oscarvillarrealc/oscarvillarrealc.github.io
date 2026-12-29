@@ -181,7 +181,10 @@ document.addEventListener('click', (e) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey) return; // abrir en otra pestaña sigue funcionando
     e.preventDefault();
   }
-  if (opener) open(opener.dataset.open!, opener.closest('.menu') ? menu : opener);
+  if (opener) {
+    open(opener.dataset.open!, opener.closest('.menu') ? menu : opener);
+    opener.closest('.win-alert')?.classList.remove('is-open');
+  }
   else if (t.closest('[data-close]')) close(t.closest<HTMLElement>('.win')!);
   else { const a = t.closest<HTMLElement>('[data-action]'); if (a) actions[a.dataset.action!](); }
 });

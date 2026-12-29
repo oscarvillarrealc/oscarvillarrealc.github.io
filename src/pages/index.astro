@@ -193,8 +193,26 @@ const desk = [
       <iframe src="/cv" title="CV" loading="lazy"></iframe>
     </Window>
 
-    <Window id="w-trash" title={{ en: 'Trash', es: 'Basura' }} x={420} y={200} w={340} h={150} kind="trash">
-      <div class="text"><p><T t={{ en: 'The Trash is empty.', es: 'La basura está vacía.' }} /></p></div>
+    <Window id="w-trash" title={{ en: 'Trash', es: 'Basura' }} x={420} y={200} w={380} h={190} kind="trash">
+      <div slot="info" class="info"><span>2 <T t={{ en: 'items', es: 'elementos' }} /></span></div>
+      <div class="grid">
+        <button type="button" class="icon wide" data-open="w-oldcv"><Icon name="cv" /><span class="cap"><T t={{ en: 'CV_final_v2_for_real.pdf', es: 'CV_final_v2_ahora_si.pdf' }} /></span></button>
+        <button type="button" class="icon" data-open="w-modules"><Icon name="folder" /><span class="cap">node_modules</span></button>
+      </div>
+    </Window>
+
+    <Window id="w-oldcv" title={{ en: 'CV_final_v2_for_real.pdf', es: 'CV_final_v2_ahora_si.pdf' }} x={460} y={250} w={400} fixed kind="alert">
+      <div class="text">
+        <p><T t={{ en: 'It was not the final one. The good one is on the desktop.', es: 'No era el final. El bueno está en el escritorio.' }} /></p>
+        <div class="actions"><button type="button" class="btn default" data-open="w-cv"><T t={{ en: 'Open the good one', es: 'Abrir el bueno' }} /></button></div>
+      </div>
+    </Window>
+
+    <Window id="w-modules" title="node_modules" x={480} y={270} w={400} fixed kind="alert">
+      <div class="text">
+        <p><T t={{ en: 'This folder is heavier than the computer. It cannot be opened.', es: 'Esta carpeta pesa más que la computadora. No se puede abrir.' }} /></p>
+        <div class="actions"><button type="button" class="btn default" data-close><T t={{ en: 'Makes sense', es: 'Tiene sentido' }} /></button></div>
+      </div>
     </Window>
   </main>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><pattern id="dither" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 0h4v4H0z" fill="#fff" /><path d="M0 0h2v2H0zM2 2h2v2H2z" /></pattern></svg>
