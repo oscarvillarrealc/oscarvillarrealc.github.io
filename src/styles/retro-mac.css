@@ -135,7 +135,7 @@ html:not(.desktop) :is(#w-trash, #w-cv, #w-projects) { display: none; }
 
 /* Entradas del blog */
 .post { max-width: 680px; margin: 0 auto; padding: 24px 28px 36px; line-height: 1.7; }
-.post h1 { font-size: 24px; line-height: 1.25; margin-bottom: 20px; text-wrap: balance; }
+.post .title { font: 24px/1.25 var(--chrome); margin-bottom: 20px; text-wrap: balance; }
 .post h2 { font-size: 18px; line-height: 1.3; margin: 32px 0 10px; }
 .post h3 { font-size: 15px; margin: 24px 0 8px; }
 .post strong { font: 700 .92em Verdana, 'DejaVu Sans', sans-serif; }

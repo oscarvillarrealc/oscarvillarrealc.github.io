@@ -1,6 +1,7 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { getCollection } from 'astro:content';
 import '../styles/retro-mac.css';
+import Seo from '../components/Seo.astro';
 import T from '../components/mac/T.astro';
 import Window from '../components/mac/Window.astro';
 import Logo from '../components/mac/Logo.astro';
@@ -9,20 +10,32 @@ import { about, certifications, contact, education, intro, languages, projects, 
 
 const all = await getCollection('blog', ({ data }) => !data.draft);
 const minutes = (body: string) => Math.max(1, Math.round(body.trim().split(/\s+/).length / 200));
-const posts = await Promise.all(all
+const posts = all
   .filter((p) => !p.slug.startsWith('es/'))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
-  .map(async (p) => {
+  .map((p) => {
     const es = all.find((q) => q.slug === `es/${p.slug}`) ?? p;
     return {
       slug: p.slug,
       date: p.data.pubDate.toISOString().slice(0, 10),
       title: { en: p.data.title, es: es.data.title },
       time: { en: `${minutes(p.body)} min read`, es: `${minutes(es.body)} min de lectura` },
-      En: (await render(p)).Content,
-      Es: (await render(es)).Content,
     };
-  }));
+  });
+
+const title = 'Oscar Villarreal — Developer';
+const description = 'Backend-leaning full-stack developer based in Monterrey, Mexico.';
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Oscar Villarreal',
+  url: Astro.site!.href,
+  image: new URL('/oscar.png', Astro.site).href,
+  jobTitle: intro.role.en,
+  sameAs: [contact.linkedin, contact.github],
+  address: { '@type': 'PostalAddress', addressLocality: 'Monterrey', addressCountry: 'MX' },
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Universidad de Monterrey' },
+};
 
 const years = yearsOfExperience();
 const desk = [
@@ -40,8 +53,10 @@ const desk = [
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Oscar Villarreal — Developer</title>
-  <meta name="description" content="Backend-leaning full-stack developer based in Monterrey, Mexico." />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <Seo title={title} description={description} />
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(person)} />
   <link rel="icon" type="image/x-icon" href="/icons/favicon-light.ico" />
   <link rel="preload" href="/retro/mac/ChicagoFLF.woff2" as="font" type="font/woff2" crossorigin />
   <script is:inline>
@@ -158,9 +173,8 @@ const desk = [
       <Window id={`b-${p.slug}`} title={p.title} x={190 + i * 28} y={16 + i * 24} w={720} h={700} kind="post">
         <div slot="info" class="info"><time datetime={p.date}>{p.date}</time><span><T t={p.time} /></span></div>
         <article class="text post">
-          <h1><T t={p.title} /></h1>
-          <div data-lang="en" lang="en"><p.En /></div>
-          <div data-lang="es" lang="es"><p.Es /></div>
+          <p class="title"><T t={p.title} /></p>
+          <div data-post={`/blog/${p.slug}/`}><T t={{ en: 'Loading…', es: 'Cargando…' }} /></div>
         </article>
       </Window>
     ))}

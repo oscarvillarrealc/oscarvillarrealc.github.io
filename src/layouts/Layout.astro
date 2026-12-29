@@ -1,15 +1,20 @@
 ---
 import { ViewTransitions } from 'astro:transitions';
+import Seo from '../components/Seo.astro';
 import '../styles/global.css';
 
 interface Props {
   title?: string;
   description?: string;
+  canonical?: string;
+  published?: Date;
 }
 
 const {
   title = 'Oscar Villarreal — Developer',
   description = 'Backend-leaning full-stack developer based in Monterrey, Mexico.',
+  canonical,
+  published,
 } = Astro.props;
 
 const currentPath = Astro.url.pathname;
@@ -22,6 +27,7 @@ const currentPath = Astro.url.pathname;
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{title}</title>
   <meta name="description" content={description} />
+  <Seo title={title} description={description} path={canonical} published={published} type={published ? 'article' : 'website'} />
   <link rel="icon" id="favicon" type="image/x-icon" href="/icons/favicon-dark.ico" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
   <!-- Prevent flash of wrong theme / language -->

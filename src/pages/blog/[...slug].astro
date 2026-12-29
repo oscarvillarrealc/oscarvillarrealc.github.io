@@ -32,7 +32,7 @@ const esMins = es ? readingTime(es.body) : mins;
 const esTocHeadings = esRendered ? esRendered.headings.filter((h) => h.depth <= 3) : [];
 ---
 
-<Layout title={`${post.data.title} — Oscar Villarreal`} description={post.data.description}>
+<Layout title={`${post.data.title} — Oscar Villarreal`} description={post.data.description} published={post.data.pubDate}>
   <style>
     /* Reading progress bar */
     .reading-progress {

@@ -48,9 +48,25 @@ function ghost(r: DOMRect) {
   return g;
 }
 
+// El texto de cada entrada se trae de su página al abrirla, para no duplicarlo en la home.
+async function loadPost(w: HTMLElement) {
+  const slot = w.querySelector<HTMLElement>('[data-post]');
+  if (!slot) return;
+  const url = slot.dataset.post!;
+  slot.removeAttribute('data-post');
+  try {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(String(res.status));
+    const prose = new DOMParser().parseFromString(await res.text(), 'text/html').getElementById('prose');
+    if (!prose) throw new Error('no prose');
+    slot.replaceChildren(...prose.childNodes);
+  } catch { location.href = url; }
+}
+
 function open(id: string, from?: HTMLElement) {
   const w = document.getElementById(id);
   if (!w) return;
+  loadPost(w);
   if (!isOpen(w)) {
     w.classList.add('is-open');
     if (!w.style.left && wide.matches) home(w);
