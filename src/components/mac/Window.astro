@@ -1,0 +1,16 @@
+---
+import T from './T.astro';
+import type { Text } from '../../data/portfolio';
+interface Props { id: string; title: Text; x: number; y: number; w: number; h?: number; open?: boolean; fixed?: boolean; kind?: string }
+const { id, title, x, y, w, h, open = false, fixed = false, kind = 'doc' } = Astro.props;
+---
+<section class:list={['win', `win-${kind}`, { 'is-open': open }]} id={id} data-x={x} data-y={y} aria-labelledby={`${id}-t`} tabindex="-1"
+  style={`--ww:${w}px;${h ? `--h:${h}px` : ''}`}>
+  <header class="bar">
+    <button class="close" type="button" data-close aria-label="Close / Cerrar"></button>
+    <h2 id={`${id}-t`}><T t={title} /></h2>
+  </header>
+  <slot name="info" />
+  <div class="pane" tabindex={h ? 0 : undefined}><slot /></div>
+  {!fixed && <span class="grow" data-grow aria-hidden="true"></span>}
+</section>

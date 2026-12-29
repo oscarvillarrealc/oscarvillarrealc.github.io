@@ -1,0 +1,6 @@
+---
+import type { Text } from '../../data/portfolio';
+interface Props { t: Text }
+const { t } = Astro.props;
+---
+{typeof t === 'string' ? t : <Fragment><span data-lang="en" lang="en">{t.en}</span><span data-lang="es" lang="es">{t.es}</span></Fragment>}

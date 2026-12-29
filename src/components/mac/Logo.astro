@@ -1,0 +1,15 @@
+---
+// Logos reales reducidos a 1 bit (24px, o 48px con el sufijo "-48"). Se muestran 1:1.
+import logos from '../../data/pixel-logos.json';
+interface Props { name: string; size?: 24 | 48 }
+const { name, size = 24 } = Astro.props;
+const alias: Record<string, string> = {
+  'react-native': 'react', blade: 'laravel', filament: 'laravel', 'tanstack-router': 'tanstack',
+  'vertex-ai': 'vertex', 'dialogflow-cx': 'dialogflow', 'cloud-run': 'cloudrun', 'cloud-sql': 'cloudsql',
+  'cloud-build': 'cloudbuild', 'github-pages': 'github', 'google-cloud': 'gcp', hashicorp: 'terraform',
+};
+const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+const key = (alias[slug] ?? slug) + (size === 48 ? '-48' : '');
+const src = (logos as Record<string, string>)[key];
+---
+{src ? <img class="logo" src={src} width={size} height={size} alt="" /> : <span class="logo none" style={`width:${size}px;height:${size}px`}></span>}

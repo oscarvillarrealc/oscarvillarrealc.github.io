@@ -38,10 +38,11 @@ const currentPath = Astro.url.pathname;
 <body>
 
   <header transition:persist>
-    <a class="logo" href="/">Oscar Villarreal</a>
+    <a class="logo" href="/modern">Oscar Villarreal</a>
     <nav id="desktop-nav">
-      <a class:list={['nav-text', { active: currentPath === '/' || (!currentPath.startsWith('/blog')) }]} href="/">Home</a>
+      <a class:list={['nav-text', { active: currentPath === '/' || (!currentPath.startsWith('/blog')) }]} href="/modern">Home</a>
       <a class:list={['nav-text', { active: currentPath.startsWith('/blog') }]} href="/blog">Blog</a>
+      <a class="nav-text" href="/">Retro</a>
       <!-- Language toggle -->
       <button class="lang-toggle" id="lang-toggle" aria-label="Switch language">
         <span class="show-when-en">ES</span>
@@ -104,8 +105,9 @@ const currentPath = Astro.url.pathname;
 
   <!-- Mobile menu -->
   <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
-    <a class="mobile-nav-link" href="/">Home</a>
+    <a class="mobile-nav-link" href="/modern">Home</a>
     <a class="mobile-nav-link" href="/blog">Blog</a>
+    <a class="mobile-nav-link" href="/">Retro</a>
     <div class="mobile-nav-divider"></div>
     <div class="mobile-nav-icons">
       <a class="mobile-nav-icon" href="mailto:oscar@villarrealc.com" title="Email">

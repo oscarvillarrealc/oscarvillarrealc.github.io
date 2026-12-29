@@ -1,0 +1,19 @@
+---
+interface Props { name: string }
+const { name } = Astro.props;
+// Retícula de 24x24 que se muestra a 48px: cada unidad son 2px. Solo negro y blanco.
+const K = (d: string) => `<path d="${d}" fill="#000"/>`;
+const W = (d: string) => `<path d="${d}" fill="#fff"/>`;
+const page = K('M4 1h11v1h1v1h1v1h1v1h1v1h1v17H4z') + W('M5 2h9v5h5v15H5z') + W('M15 3h1v1h1v1h1v1h-3z');
+const icons: Record<string, string> = {
+  folder: K('M2 4h8v1h1v1h11v1h1v14H1V5h1z') + W('M2 5h8v1h1v1h11v2H2zM2 10h20v10H2z'),
+  doc: page + K('M7 9h9v1H7zM7 11h10v1H7zM7 13h8v1H7zM7 15h10v1H7zM7 17h9v1H7zM7 19h5v1H7z'),
+  blog: page + K('M7 5h5v2H7zM7 9h4v5H7zM12 9h5v1h-5zM12 11h5v1h-5zM12 13h5v1h-5zM7 16h10v1H7zM7 18h10v1H7z') + W('M8 10h2v3H8z'),
+  computer: K('M4 1h16v1h1v17h-1v3H4v-3H3V2h1z') + W('M5 2h14v1h1v15H4V3h1zM5 19h14v2H5z') + K('M6 4h12v1h1v8h-1v1H6v-1H5V5h1z') + W('M7 5h10v1h1v6h-1v1H7v-1H6V6h1z') + K('M9 7h1v2H9zM14 7h1v2h-1zM9 10h1v1h4v-1h1v1h-1v1h-4v-1H9zM12 16h6v1h-6zM5 16h2v1H5z'),
+  diploma: K('M2 3h20v14h-5v6h-1v-1h-1v-1h-1v1h-1v1h-1v-6H2z') + W('M3 4h18v12h-3v-3h-1v-1h-4v1h-1v3H3z') + K('M5 6h14v1H5zM5 8h10v1H5zM5 10h7v1H5z') + W('M13 13h4v3h-4zM13 17h3v3h-1v-1h-1v1h-1z') + K('M14 14h2v1h-2z'),
+  cv: page + K('M8 5h3v1h1v3h-1v1H8V9H7V6h1zM7 11h5v1h1v2H6v-2h1zM14 10h3v1h-3zM14 12h3v1h-3zM7 16h10v1H7zM7 18h10v1H7z') + W('M8 6h3v3H8z'),
+  mail: K('M1 5h22v15H1z') + W('M2 6h20v13H2z') + K('M2 6h1v1h1v1h1v1h1v1h1v1h1v1h2v1h4v-1h2v-1h1v-1h1v-1h1V9h1V8h1V7h1V6h1v2h-1v1h-1v1h-1v1h-1v1h-1v1h-1v1h-2v1h-4v-1H8v-1H7v-1H6v-1H5v-1H4V9H3V8H2z'),
+  trash: K('M9 1h6v2h5v3h-1v17H5V6H4V3h5z') + W('M10 2h4v1h-4zM5 4h14v1H5zM6 6h12v16H6z') + K('M8 8h1v12H8zM11 8h1v12h-1zM15 8h1v12h-1z'),
+};
+---
+<svg class="ico" viewBox="0 0 24 24" width="48" height="48" shape-rendering="crispEdges" aria-hidden="true" set:html={icons[name]} />
