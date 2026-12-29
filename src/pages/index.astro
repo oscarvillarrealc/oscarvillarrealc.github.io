@@ -43,7 +43,6 @@ const desk = [
   { win: 'w-cv', icon: 'cv', label: 'CV' },
   { win: 'w-projects', icon: 'folder', label: { en: 'Projects', es: 'Proyectos' } },
   { win: 'w-stack', icon: 'folder', label: { en: 'Tech Stack', es: 'Stack' } },
-  { win: 'w-about', icon: 'doc', label: { en: 'About me', es: 'Sobre mí' } },
   { win: 'w-studies', icon: 'diploma', label: { en: 'Education', es: 'Educación' } },
   { win: 'w-blog', icon: 'blog', label: 'Blog' },
 ];
@@ -151,13 +150,21 @@ const desk = [
       </div>
     </Window>
 
-    <Window id="w-about" title={{ en: 'About me', es: 'Sobre mí' }} x={260} y={90} w={500} h={340}>
-      <div class="text">{about.en.map((en, i) => <p><T t={{ en: en.replace('{years}', years), es: about.es[i].replace('{years}', years) }} /></p>)}</div>
+    <Window id="w-computer" title={{ en: 'About This Computer', es: 'Acerca de este equipo' }} x={300} y={60} w={540} fixed>
+      <div class="computer">
+        <Icon name="computer" />
+        <p><b>Oscar Villarreal</b><br /><T t={intro.role} /></p>
+      </div>
+      <h3><T t={{ en: 'About me', es: 'Sobre mí' }} /></h3>
+      <div class="bio">{about.en.map((en, i) => <p><T t={{ en: en.replace('{years}', years), es: about.es[i].replace('{years}', years) }} /></p>)}</div>
     </Window>
 
-    <Window id="w-studies" title={{ en: 'Education', es: 'Educación' }} x={639} y={397} w={520} h={360} open>
+    <Window id="w-studies" title={{ en: 'Education & Languages', es: 'Educación e idiomas' }} x={639} y={397} w={520} h={360} open>
       <div class="text">
         <div class="entry"><Logo name="udem" size={48} /><p><b><T t={education.degree} /></b><br />{education.school}<br /><T t={education.period} /></p></div>
+        <hr />
+        <h3><T t={{ en: 'Languages', es: 'Idiomas' }} /></h3>
+        <dl class="langs">{languages.map((l) => <div><dt><T t={l.name} /></dt><dd><T t={l.level} /></dd></div>)}</dl>
         <hr />
         <h3><T t={{ en: 'Certifications', es: 'Certificaciones' }} /></h3>
         {certifications.map((c) => <div class="entry"><Logo name={c.issuer} size={48} /><p><b>{c.name}</b><br />{c.issuer}<br /><T t={c.status} /></p></div>)}
@@ -178,15 +185,6 @@ const desk = [
         </article>
       </Window>
     ))}
-
-    <Window id="w-computer" title={{ en: 'About This Computer', es: 'Acerca de este equipo' }} x={300} y={120} w={480} fixed>
-      <div class="computer">
-        <Icon name="computer" />
-        <p><b>Oscar Villarreal</b><br /><T t={intro.role} /></p>
-      </div>
-      <h3><T t={{ en: 'Languages', es: 'Idiomas' }} /></h3>
-      <dl class="mem">{languages.map((l) => <div><dt><T t={l.name} /></dt><dd><T t={l.level} /><span class="meter" aria-hidden="true"><i style={`width:${l.score * 20}%`}></i></span></dd></div>)}</dl>
-    </Window>
 
     <Window id="w-cv" title="CV" x={210} y={16} w={860} h={760} kind="cv">
       <div slot="info" class="info"><span>Oscar Villarreal Chaccourt</span><a href={contact.cv} target="_blank"><T t={{ en: 'Download PDF', es: 'Descargar PDF' }} /></a></div>

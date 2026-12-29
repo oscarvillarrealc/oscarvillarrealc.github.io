@@ -77,11 +77,11 @@ html:not(.desktop) :is(#w-trash, #w-cv, #w-projects, .win-alert) { display: none
 .computer { display: flex; gap: 16px; align-items: center; padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid var(--k); }
 .computer .ico { flex: none; }
 .computer p { margin: 0; }
-.mem { margin: 0; display: grid; gap: 10px; }
-.mem > div { display: grid; grid-template-columns: 90px 1fr; }
-.mem dd { margin: 0; font-size: 12px; }
-.meter { display: block; height: 12px; margin-top: 3px; border: 1px solid var(--k); }
-.meter i { display: block; height: 100%; background: var(--gray); border-right: 1px solid var(--k); }
+.langs { display: flex; flex-wrap: wrap; gap: 6px 28px; margin: 0; }
+.langs dt { font-family: var(--chrome); }
+.langs dd { margin: 0; }
+.bio p { margin: 0 0 10px; }
+.bio p:last-child { margin: 0; }
 
 /* Escritorio */
 .desktop, .desktop body { height: 100%; overflow: hidden; }
