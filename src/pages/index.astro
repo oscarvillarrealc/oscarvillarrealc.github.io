@@ -23,8 +23,8 @@ const posts = all
     };
   });
 
-const title = 'Oscar Villarreal — Cloud Engineer';
-const description = 'Cloud engineer in Monterrey, Mexico. I build multi-tenant SaaS platforms and cloud infrastructure with Google Cloud and Terraform.';
+const title = 'Oscar Villarreal — Cloud & Full Stack Engineer';
+const description = 'Cloud and full stack engineer in Monterrey, Mexico. I build multi-tenant SaaS platforms and cloud infrastructure with Google Cloud and Terraform.';
 const person = {
   '@context': 'https://schema.org',
   '@type': 'Person',
@@ -41,7 +41,7 @@ const years = yearsOfExperience();
 const desk = [
   { win: 'w-hello', icon: 'doc', label: { en: 'Read Me', es: 'Léeme' } },
   { win: 'w-cv', icon: 'cv', label: 'CV' },
-  { win: 'w-projects', icon: 'folder', label: { en: 'Projects', es: 'Proyectos' } },
+  { win: 'w-projects', icon: 'folder', label: { en: 'Experience', es: 'Experiencia' } },
   { win: 'w-stack', icon: 'folder', label: { en: 'Tech Stack', es: 'Stack' } },
   { win: 'w-studies', icon: 'diploma', label: { en: 'Education', es: 'Educación' } },
   { win: 'w-blog', icon: 'blog', label: 'Blog' },
@@ -124,7 +124,7 @@ const desk = [
       </div>
     </Window>
 
-    <Window id="w-projects" title={{ en: 'Projects', es: 'Proyectos' }} x={43} y={496} w={500} h={260} open kind="folder">
+    <Window id="w-projects" title={{ en: 'Experience', es: 'Experiencia' }} x={43} y={496} w={500} h={260} open kind="folder">
       <div slot="info" class="info"><span>{projects.length} <T t={{ en: 'items', es: 'elementos' }} /></span></div>
       <div class="grid">
         {projects.map((p) => <button type="button" class="icon" data-open={`p-${p.id}`}>{p.id === 'portfolio' ? <Icon name="computer" /> : <Logo name={p.id} size={48} />}<span class="cap"><T t={p.name} /></span></button>)}

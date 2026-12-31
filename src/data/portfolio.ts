@@ -19,14 +19,14 @@ export const contact = {
 };
 
 export const intro = {
-  role: { en: 'Cloud Engineer & Infrastructure Specialist', es: 'Ingeniero de la Nube e Infraestructura' },
+  role: { en: 'Cloud & Full Stack Engineer', es: 'Ingeniero Cloud y Full Stack' },
   desc: {
     en: "I build multi-tenant SaaS platforms, cloud infrastructure, and the occasional side project that's more fun than it needs to be.",
     es: 'Construyo plataformas SaaS multi-tenant e infraestructura en la nube, y de vez en cuando algún proyecto personal solo por gusto.',
   },
 };
 
-const main = { en: 'Main', es: 'Principal' };
+const vago = { en: 'Industrias Vago México · Full Stack Developer', es: 'Industrias Vago México · Desarrollador Full Stack' };
 
 export const projects: Project[] = [
   {
@@ -34,7 +34,7 @@ export const projects: Project[] = [
     name: 'Aindez',
     links: [{ label: 'aindez.ai', href: 'https://aindez.ai' }],
     date: { en: 'Oct 2025 – Nov 2026', es: 'Oct 2025 – nov 2026' },
-    label: main,
+    label: { en: 'Cloud Engineer', es: 'Ingeniero Cloud' },
     body: {
       en: [
         "Aindez is an AI-native platform for managing workforce operations: an AI agent layer (Agno, orchestrating Claude/OpenAI/Gemini) connects HCM, ATS, and ERP systems (Humand, HiringRoom, Teamtailor, Alegra) into one place, driving chat-based workflows, scheduled routines, and knowledge-base Q&A over each org's data.",
@@ -55,10 +55,10 @@ export const projects: Project[] = [
       { label: 'total-seals.com', href: 'https://total-seals.com' },
     ],
     date: { en: 'Apr 2025 – Present', es: 'Abr 2025 – Presente' },
-    label: main,
+    label: vago,
     body: {
-      en: ['Solo-designed and built this e-commerce and CRM platform for a Mexican industrial mechanical seals company, end to end: backend, frontend, infrastructure, and integrations. Features an AI-powered sales assistant (Vertex AI / Dialogflow CX), product catalog with media storage on GCS, and a Filament admin panel with lead tracking.'],
-      es: ['Diseñé y construí esta plataforma de e-commerce y CRM yo solo, de principio a fin: backend, frontend, infraestructura e integraciones, para una empresa mexicana de sellos mecánicos industriales. Incluye un asistente de ventas con IA (Vertex AI / Dialogflow CX), catálogo de productos con almacenamiento en GCS, y panel de administración en Filament con seguimiento de leads.'],
+      en: ['Solo-designed and built this e-commerce and CRM platform for Industrias Vago México, the industrial mechanical seals company that owns both brands, end to end: backend, frontend, infrastructure, and integrations. Features an AI-powered sales assistant (Vertex AI / Dialogflow CX), product catalog with media storage on GCS, and a Filament admin panel with lead tracking.'],
+      es: ['Diseñé y construí esta plataforma de e-commerce y CRM yo solo, de principio a fin: backend, frontend, infraestructura e integraciones, para Industrias Vago México, la empresa de sellos mecánicos industriales dueña de ambas marcas. Incluye un asistente de ventas con IA (Vertex AI / Dialogflow CX), catálogo de productos con almacenamiento en GCS, y panel de administración en Filament con seguimiento de leads.'],
     },
     tags: ['Laravel', 'Blade', 'Filament', 'Cloud Build', 'Cloud SQL', 'GCS', 'PostgreSQL', 'Docker', 'Vertex AI', 'Dialogflow CX', 'Redis'],
   },
@@ -70,7 +70,7 @@ export const projects: Project[] = [
       { label: 'Total Seals Mobile', href: 'https://apps.apple.com/mx/app/total-seals/id6813699025' },
     ],
     date: { en: 'Apr 2025 – Present', es: 'Abr 2025 – Presente' },
-    label: main,
+    label: vago,
     body: {
       en: ['React Native mobile companion apps for the VAZEL and Total Seals platforms. Let field sales reps browse the product catalog, manage leads, and interact with the AI sales assistant from their phone.'],
       es: ['Apps móviles en React Native complementarias a las plataformas VAZEL y Total Seals. Permiten a los representantes de ventas consultar el catálogo de productos, gestionar leads e interactuar con el asistente de ventas con IA desde su teléfono.'],
@@ -105,7 +105,7 @@ export const languages = [
 ];
 
 export const education = {
-  degree: { en: 'B.S. in Computer Engineering', es: 'Ingeniero en Tecnologías Computacionales' },
+  degree: { en: 'B.S. in Computer Science and Technology', es: 'Ingeniero en Tecnologías Computacionales' },
   school: 'Universidad de Monterrey (UDEM)',
   period: { en: 'Aug 2019 – Dec 2024', es: 'Ago 2019 – dic 2024' },
 };
